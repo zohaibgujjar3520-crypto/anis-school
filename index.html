@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ALNASAR ISLAMIC SCHOOL</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f4f6f8;
+}
+
+/* HEADER */
+header{
+  background:#0b4fa3;
+  color:white;
+  text-align:center;
+  padding:30px;
+}
+
+/* NAVIGATION */
+nav{
+  background:#083b7a;
+  padding:12px;
+  text-align:center;
+}
+nav a{
+  color:white;
+  margin:0 15px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* SECTIONS */
+.section{
+  display:none;
+  background:white;
+  margin:20px;
+  padding:20px;
+  border-radius:6px;
+}
+
+/* PAGE LAYOUT */
+.page-content{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+/* LEFT TEXT */
+.page-text{
+  flex:1;
+}
+.page-text h2{
+  color:#0b4fa3;
+}
+
+/* RIGHT IMAGE */
+.page-image{
+  flex:1;
+  text-align:right;
+}
+.page-image img{
+  width:100%;
+  max-width:320px;
+  height:200px;
+  object-fit:cover;
+  border-radius:6px;
+  border:2px solid #ddd;
+}
+
+/* BUTTONS */
+.buttons{
+  text-align:center;
+  margin:20px;
+}
+button{
+  padding:10px 18px;
+  background:#0b4fa3;
+  color:white;
+  border:none;
+  border-radius:4px;
+  cursor:pointer;
+}
+button:hover{
+  background:#083b7a;
+}
+
+/* FOOTER */
+footer{
+  background:#0b4fa3;
+  color:white;
+  text-align:center;
+  padding:15px;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ALNASAR ISLAMIC SCHOOL</h1>
+  <p>Play Group to Class Five | English Medium</p>
+</header>
+
+<nav>
+  <a href="#" onclick="showPage(0)">Home</a>
+  <a href="#" onclick="showPage(1)">About</a>
+  <a href="#" onclick="showPage(2)">Classes</a>
+  <a href="#" onclick="showPage(3)">Activities</a>
+  <a href="#" onclick="showPage(4)">Contact</a>
+</nav>
+
+<!-- PAGE 1 -->
+<div class="section">
+  <div class="page-content">
+    <div class="page-text">
+      <h2>Welcome</h2>
+      <p>ALNASAR ISLAMIC SCHOOL provides quality education with Islamic values.</p>
+    </div>
+    <div class="page-image">
+      <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=800&q=60">
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="section">
+  <div class="page-content">
+    <div class="page-text">
+      <h2>About Us</h2>
+      <p>We focus on academic excellence, discipline, and moral development.</p>
+    </div>
+    <div class="page-image">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=60">
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="section">
+  <div class="page-content">
+    <div class="page-text">
+      <h2>Our Classes</h2>
+      <p>Play Group to Class Five with experienced teachers.</p>
+    </div>
+    <div class="page-image">
+      <img src="https://images.unsplash.com/photo-1519452575417-564c1401ecc0?auto=format&fit=crop&w=800&q=60">
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="section">
+  <div class="page-content">
+    <div class="page-text">
+      <h2>School Activities</h2>
+      <p>Students participate in educational and co-curricular activities.</p>
+    </div>
+    <div class="page-image">
+      <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=60">
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5 (CONTACT – CONTACT RELATED IMAGE FIXED) -->
+<div class="section">
+  <div class="page-content">
+    <div class="page-text">
+      <h2>Contact Us</h2>
+      <p>📍 ALNASAR ISLAMIC SCHOOL</p>
+      <p>📞 0304-4259725</p>
+      <p><strong>Created by: Muhammad Zohaib</strong></p>
+    </div>
+    <div class="page-image">
+      <!-- CONTACT RELATED IMAGE -->
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=60">
+    </div>
+  </div>
+</div>
+
+<div class="buttons">
+  <button onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<footer id="footer">
+  <p>Thank you for visiting</p>
+</footer>
+
+<script>
+let currentPage = 0;
+let pages = document.getElementsByClassName("section");
+let footer = document.getElementById("footer");
+let timer;
+
+function showPage(index){
+  clearTimeout(timer);
+
+  for(let i=0;i<pages.length;i++){
+    pages[i].style.display = "none";
+  }
+
+  pages[index].style.display = "block";
+  currentPage = index;
+
+  // footer sirf last page par
+  footer.style.display = (index === pages.length - 1) ? "block" : "none";
+
+  // auto next after 5 seconds
+  if(index < pages.length - 1){
+    timer = setTimeout(nextPage, 5000);
+  }
+}
+
+function nextPage(){
+  if(currentPage < pages.length - 1){
+    showPage(currentPage + 1);
+  }
+}
+
+function prevPage(){
+  if(currentPage > 0){
+    showPage(currentPage - 1);
+  }
+}
+
+showPage(0);
+</script>
+
+</body>
+</html>
